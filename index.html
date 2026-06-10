@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Mapa do 0 aos seus primeiros 10k | Luana Mayara</title>
+  <meta name="description" content="No dia 06/11 descubra, ao vivo, o mapa real para sair do zero e conquistar seus primeiros 10k na internet — 100% orgânico, sem aparecer e sem seguidores." />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Bricolage Grotesque + Roboto + Roboto Slab -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Lenis smooth scroll (como o site original) -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#FFB400",
+            secondary: "#FFD163",
+            "gold-dark": "#FFA800",
+            accent: "#FAD554",
+            bg: "#000000",
+            "bg-soft": "#030303",
+            "bg-grad": "#111111",
+            "border-soft": "#333333",
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', "sans-serif"],
+            body: ["Roboto", "sans-serif"],
+            slab: ['"Roboto Slab"', "serif"],
+          },
+          borderRadius: { btn: "5px", card: "20px", pill: "1000px" },
+          maxWidth: { content: "1140px" },
+          backgroundImage: {
+            "dark-grad": "linear-gradient(180deg, #111111 0%, #000000 100%)",
+            "gold-grad": "linear-gradient(90deg, #FFD163, #FFB400)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #000; }
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(to right, transparent, #FFB400, #FFD163, #FFB400, transparent);
+    }
+    .text-shadow-gold { text-shadow: 0 0 24px rgba(255, 180, 0, 0.35); }
+    .btn-cta {
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 180, 0, .35); }
+  </style>
+</head>
+
+<body class="bg-dark-grad font-body text-white antialiased selection:bg-primary selection:text-black">
+
+  <!-- ============ NAVBAR (minimal, sticky) ============ -->
+  <header id="topo" class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-border-soft">
+    <nav class="mx-auto max-w-content flex items-center justify-between px-5 h-[68px]">
+      <a href="#topo" class="font-display font-bold text-lg tracking-wide">
+        Luana <span class="text-primary">Mayara</span>
+      </a>
+      <a href="#inscricao"
+         class="btn-cta hidden sm:inline-block bg-secondary hover:bg-primary text-black font-display font-medium text-sm rounded-btn px-6 py-3">
+        Quero minha vaga
+      </a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="px-5 py-16 md:py-24 text-center">
+    <div class="mx-auto max-w-content flex flex-col items-center">
+      <span class="font-display text-primary text-sm font-medium uppercase tracking-[2px] mb-5">
+        Evento online e gratuito • 06 de novembro
+      </span>
+
+      <h1 class="font-display font-bold text-white text-2xl leading-[26px] md:text-[32px] md:leading-9 max-w-3xl text-shadow-gold">
+        O Mapa do 0 aos seus primeiros 10k será revelado.
+      </h1>
+
+      <p class="font-display font-normal text-white/90 text-lg md:text-xl leading-6 mt-6 max-w-2xl">
+        Você está prestes a ter acesso ao mapa que vai abrir o caminho para sair
+        do zero e conquistar os seus primeiros 10k com a internet.
+      </p>
+
+      <p class="text-white/70 text-[15px] leading-5 mt-5 max-w-2xl">
+        No dia 06/11, eu vou te mostrar, ao vivo, o mapa real que transformou a
+        minha vida — um passo a passo claro e estratégico para quem quer construir
+        resultados de verdade, sem precisar aparecer e sem precisar de seguidores.
+      </p>
+
+      <a href="#inscricao"
+         class="btn-cta mt-10 bg-secondary hover:bg-primary text-black font-display font-medium text-base rounded-btn px-9 py-[15px]">
+        Garanta sua vaga gratuita agora mesmo!
+      </a>
+
+      <!-- Countdown -->
+      <div id="countdown" class="mt-12 flex gap-3 md:gap-4">
+        <div class="flex flex-col items-center justify-center w-[72px] h-[72px] md:w-20 md:h-20 rounded-card border-2 border-border-soft bg-bg-soft">
+          <span data-days class="font-display font-bold text-2xl text-primary">00</span>
+          <span class="text-[11px] uppercase tracking-wide text-white/50">dias</span>
+        </div>
+        <div class="flex flex-col items-center justify-center w-[72px] h-[72px] md:w-20 md:h-20 rounded-card border-2 border-border-soft bg-bg-soft">
+          <span data-hours class="font-display font-bold text-2xl text-primary">00</span>
+          <span class="text-[11px] uppercase tracking-wide text-white/50">horas</span>
+        </div>
+        <div class="flex flex-col items-center justify-center w-[72px] h-[72px] md:w-20 md:h-20 rounded-card border-2 border-border-soft bg-bg-soft">
+          <span data-minutes class="font-display font-bold text-2xl text-primary">00</span>
+          <span class="text-[11px] uppercase tracking-wide text-white/50">min</span>
+        </div>
+        <div class="flex flex-col items-center justify-center w-[72px] h-[72px] md:w-20 md:h-20 rounded-card border-2 border-border-soft bg-bg-soft">
+          <span data-seconds class="font-display font-bold text-2xl text-primary">00</span>
+          <span class="text-[11px] uppercase tracking-wide text-white/50">seg</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider mx-auto max-w-content"></div>
+
+  <!-- ============ O QUE É ============ -->
+  <section class="px-5 py-16 md:py-20 text-center">
+    <div class="mx-auto max-w-content flex flex-col items-center">
+      <h2 class="font-display font-bold text-white text-2xl md:text-[32px] leading-9 max-w-3xl">
+        O que é <span class="text-primary">“O Mapa do Zero aos Seus Primeiros 10k”</span>?
+      </h2>
+      <p class="text-white/80 text-base md:text-lg leading-7 mt-6 max-w-2xl">
+        Depois de construir minha liberdade financeira trabalhando de casa com
+        estratégias 100% orgânicas, no dia 06/11 eu vou revelar esse mapa ao vivo,
+        em um encontro online exclusivo e gratuito.
+      </p>
+      <p class="text-white/70 text-[15px] leading-6 mt-4 max-w-2xl">
+        Você vai ter acesso a esse mapa mesmo começando do zero, sem precisar
+        aparecer e sem ter seguidores.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PRA QUEM É (icon-list) ============ -->
+  <section class="px-5 py-16 md:py-20 bg-bg-soft">
+    <div class="mx-auto max-w-content">
+      <h2 class="font-display font-bold text-white text-2xl md:text-[32px] leading-9 text-center mb-10">
+        Pra quem é essa aula?
+      </h2>
+
+      <ul class="grid gap-4 md:grid-cols-2 max-w-4xl mx-auto">
+        <!-- itens -->
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra você que está cansado(a) de tentar sozinho(a) e não ter resultado.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra você que tem vontade de mudar de vida, mas não sabe por onde começar.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra quem deseja construir liberdade financeira trabalhando menos e ter mais tempo com a família.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra quem está desempregado(a) e busca uma oportunidade real de mudar de vida.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra quem já é empreendedor(a) e deseja alavancar ainda mais o seu negócio.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra quem já comprou cursos e está cansado(a) de promessas vazias e falta de suporte.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra você que já investiu em anúncios na internet e não teve retorno nenhum.</span>
+        </li>
+        <li class="flex items-start gap-3 bg-black/40 border border-border-soft rounded-card p-5">
+          <span class="shrink-0 text-primary text-2xl leading-none">✦</span>
+          <span class="font-display text-[15px] leading-5 text-white">Pra quem não tem condições financeiras hoje, mas deseja transformar sua realidade até o final do ano.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ QUEM É LUANA ============ -->
+  <section class="px-5 py-16 md:py-20">
+    <div class="mx-auto max-w-content grid md:grid-cols-2 gap-10 items-center">
+      <!-- imagem placeholder -->
+      <div class="order-1 md:order-none">
+        <div class="aspect-[4/5] w-full max-w-sm mx-auto rounded-card bg-gold-grad flex items-center justify-center overflow-hidden">
+          <span class="font-display font-bold text-black/70 text-xl px-6 text-center">
+            Foto de<br />Luana Mayara
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-white text-2xl md:text-[32px] leading-9">
+          Quem é <span class="text-primary">Luana Mayara</span>?
+        </h2>
+        <p class="text-white/80 text-[15px] leading-6 mt-5">
+          Luana Mayara é uma empreendedora digital, mentora e cristã que veio de
+          uma família simples e viveu por muito tempo a realidade de uma vida
+          assalariada, trabalhando muito apenas para pagar contas.
+        </p>
+        <p class="text-white/70 text-[15px] leading-6 mt-4">
+          Foi no digital que encontrou a oportunidade real de transformar sua
+          história. Há mais de 4 anos atuando no digital, tornou-se referência em
+          estratégias orgânicas, impactando mais de 5 mil pessoas e ajudando homens
+          e mulheres comuns a construírem uma nova realidade financeira.
+        </p>
+
+        <div class="mt-6 inline-flex flex-col gap-1 bg-gold-grad text-black rounded-card px-6 py-4">
+          <span class="font-display font-bold text-2xl">+ R$ 1.2 milhão</span>
+          <span class="text-sm font-medium">faturados de forma 100% orgânica, começando do zero.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA / DETALHES DO EVENTO + INSCRIÇÃO ============ -->
+  <section id="inscricao" class="px-5 py-16 md:py-24 bg-bg-soft">
+    <div class="mx-auto max-w-content text-center flex flex-col items-center">
+      <h2 class="font-display font-bold text-white text-2xl md:text-[32px] leading-9 max-w-3xl">
+        E agora chegou a hora de revelar esse mapa pra você
+      </h2>
+      <p class="text-white/75 text-[15px] leading-6 mt-5 max-w-2xl">
+        O evento acontece <strong class="text-primary">apenas no dia 06 de novembro, às 20h</strong>
+        (horário de Brasília), e o acesso será liberado somente para quem estiver no
+        grupo VIP de WhatsApp. Depois, o conteúdo não ficará disponível.
+      </p>
+
+      <!-- Formulário de captura -->
+      <form class="mt-10 w-full max-w-md text-left flex flex-col gap-4"
+            onsubmit="event.preventDefault(); this.reset(); document.getElementById('form-ok').classList.remove('hidden');">
+        <div class="flex flex-col gap-1">
+          <label for="nome" class="text-white/70 text-sm font-body">Seu nome</label>
+          <input id="nome" name="nome" type="text" required placeholder="Digite seu nome"
+                 class="bg-black border-2 border-border-soft focus:border-primary focus:outline-none rounded-btn px-4 py-3 text-white placeholder-white/40 transition-colors" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="whats" class="text-white/70 text-sm font-body">Seu WhatsApp</label>
+          <input id="whats" name="whats" type="tel" required placeholder="(00) 00000-0000"
+                 class="bg-black border-2 border-border-soft focus:border-primary focus:outline-none rounded-btn px-4 py-3 text-white placeholder-white/40 transition-colors" />
+        </div>
+        <button type="submit"
+                class="btn-cta mt-2 bg-secondary hover:bg-primary text-black font-display font-medium text-base rounded-btn px-9 py-[15px]">
+          Quero garantir minha vaga gratuita
+        </button>
+        <p id="form-ok" class="hidden text-primary text-sm text-center font-medium">
+          Inscrição recebida! Verifique seu WhatsApp para entrar no grupo VIP.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="px-5 py-10 text-center border-t border-border-soft">
+    <p class="font-display font-bold text-lg">Luana <span class="text-primary">Mayara</span></p>
+    <p class="text-white/50 text-sm mt-2">© 2025 Luana Mayara. Todos os direitos reservados.</p>
+    <p class="text-white/30 text-xs mt-1">Recriação demonstrativa de design (engenharia reversa).</p>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis();
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    // Countdown para 06/11 às 20h (horário de Brasília, UTC-3)
+    const target = new Date("2025-11-06T20:00:00-03:00").getTime();
+    const $ = (sel) => document.querySelector(sel);
+    function tick() {
+      const diff = target - Date.now();
+      const clamp = (n) => String(Math.max(0, n)).padStart(2, "0");
+      if (diff <= 0) {
+        $("[data-days]").textContent = "00";
+        $("[data-hours]").textContent = "00";
+        $("[data-minutes]").textContent = "00";
+        $("[data-seconds]").textContent = "00";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      $("[data-days]").textContent = clamp(d);
+      $("[data-hours]").textContent = clamp(h);
+      $("[data-minutes]").textContent = clamp(m);
+      $("[data-seconds]").textContent = clamp(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

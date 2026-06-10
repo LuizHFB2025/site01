@@ -1,0 +1,470 @@
+---
+title: "Engenharia Reversa — luanamayara.com"
+description: "Documentação completa de design para recriar a landing page de captação de Luana Mayara."
+site: "https://luanamayara.com/"
+stack: "WordPress + Hello Elementor (tema) + Elementor / Pro Elements + Lenis (smooth scroll)"
+fonts: "Bricolage Grotesque, Roboto, Roboto Slab (Google Fonts)"
+type: "Landing page de captação para evento online (webinar)"
+---
+
+# Visão Geral
+
+A página é uma **landing page de captação (funil de evento)** para o webinar
+_"O Mapa do 0 aos seus primeiros 10k"_. É construída em **WordPress** com o tema
+**Hello Elementor** e o construtor **Elementor / Pro Elements**, usando a
+biblioteca **Lenis** para rolagem suave (smooth scroll).
+
+O visual é **dark/premium**: fundo preto com gradiente, tipografia display
+**Bricolage Grotesque** e um único acento **dourado/âmbar** (`#FFB400`) que
+conduz toda a hierarquia visual e os CTAs.
+
+> Nota técnica: o Elementor injeta um conjunto de cores globais "de fábrica"
+> (`#6EC1E4`, `#54595F`, `#61CE70`, `#7A7A7A`) que praticamente **não são usadas**
+> no design real da página. As cores reais aplicadas são as documentadas na
+> seção 1.
+
+---
+
+# 1. Design System
+
+## 1.1 Paleta de cores (cores realmente aplicadas)
+
+| Token            | HEX       | RGB                  | HSL                    | Uso                                   |
+| ---------------- | --------- | -------------------- | ---------------------- | ------------------------------------- |
+| **Gold / Âmbar** | `#FFB400` | `rgb(255, 180, 0)`   | `hsl(42, 100%, 50%)`   | Acento principal, destaques, hover    |
+| **Gold claro**   | `#FFD163` | `rgb(255, 209, 99)`  | `hsl(42, 100%, 69%)`   | Base dos botões, topo dos gradientes  |
+| **Gold escuro**  | `#FFA800` | `rgb(255, 168, 0)`   | `hsl(40, 100%, 50%)`   | Variação de fundo / estados           |
+| **Amarelo**      | `#FAD554` | `rgb(250, 213, 84)`  | `hsl(47, 94%, 65%)`    | Detalhes pontuais                     |
+| **Branco**       | `#FFFFFF` | `rgb(255, 255, 255)` | `hsl(0, 0%, 100%)`     | Texto principal sobre fundo escuro    |
+| **Preto**        | `#000000` | `rgb(0, 0, 0)`       | `hsl(0, 0%, 0%)`       | Fundo, texto sobre o dourado          |
+| **Preto suave**  | `#030303` | `rgb(3, 3, 3)`       | `hsl(0, 0%, 1%)`       | Fundos de seção alternados            |
+| **Cinza escuro** | `#111111` | `rgb(17, 17, 17)`    | `hsl(0, 0%, 7%)`       | Topo do gradiente de fundo            |
+| **Cinza borda**  | `#333333` | `rgb(51, 51, 51)`    | `hsl(0, 0%, 20%)`      | Bordas (`2px solid #333`)             |
+
+### Papéis das cores
+
+- **Primária (acento / marca):** `#FFB400`
+- **Secundária (botões / base do gradiente):** `#FFD163`
+- **Background:** preto `#000000` → cinza `#111111` (gradiente) / `#030303`
+- **Texto sobre fundo escuro:** `#FFFFFF`
+- **Texto sobre o dourado:** `#000000`
+
+## 1.2 Globais do Elementor (referência — pouco usados)
+
+```text
+--e-global-color-primary:   #6EC1E4
+--e-global-color-secondary: #54595F
+--e-global-color-accent:    #61CE70
+--e-global-color-text:      #7A7A7A
+```
+
+Estes são os defaults do kit Elementor. No design real foram sobrescritos
+elemento a elemento pelas cores da seção 1.1.
+
+## 1.3 Gradientes utilizados
+
+```css
+/* Fundo de seções escuras (vertical) */
+background: linear-gradient(180deg, #111111 0%, #000000 100%);
+
+/* Botões / blocos de destaque dourados (horizontal) */
+background: linear-gradient(90deg, #FFD163, #FFB400);
+
+/* Divisor / linha decorativa que some nas pontas */
+background: linear-gradient(
+  to right,
+  transparent,
+  #FFB400,
+  #FFD163,
+  #FFB400,
+  transparent
+);
+```
+
+## 1.4 Opacidade e variações
+
+- Sombra/overlay sutil: `rgba(0, 0, 0, 0.2)` (sombras de blocos).
+- O dourado funciona em dois tons: `#FFD163` (claro, estado normal do botão) e
+  `#FFB400` (mais saturado, estado hover/ativo).
+- Não há uso intenso de transparências de cor — o contraste vem da dupla
+  **preto × dourado**.
+
+---
+
+# 2. Tipografia
+
+## 2.1 Fontes
+
+| Função              | Família                          | Fallback     |
+| ------------------- | -------------------------------- | ------------ |
+| **Display / Títulos** | `"Bricolage Grotesque"`        | `sans-serif` |
+| **Corpo / texto**     | `Roboto`                       | `sans-serif` |
+| **Secundária**        | `Roboto Slab`                  | `serif`      |
+
+Todas carregadas via Google Fonts (hospedadas localmente pelo Elementor).
+A **Bricolage Grotesque** é a fonte dominante (títulos, subtítulos e botões).
+
+## 2.2 Escala tipográfica (desktop)
+
+| Nível                  | Tamanho | Peso | Line-height | Cor       |
+| ---------------------- | ------- | ---- | ----------- | --------- |
+| **H1 / Título Hero**   | `32px`  | 700  | `36px`      | `#FFFFFF` |
+| **H2 / Seção**         | `32px`  | 700  | `36px`      | `#FFFFFF` ou `#000000` (sobre dourado) |
+| **Subtítulo**          | `20px`  | 400  | `24px`      | `#FFFFFF` |
+| **Texto destaque**     | `16px`  | 400  | `22–24px`   | `#FFFFFF` |
+| **Corpo / itens lista**| `15px`  | 400  | `20px`      | `#FFFFFF` |
+| **Texto pequeno**      | `14px`  | 400  | `17px`      | `#FFFFFF` |
+| **Botão**              | `16px`  | 500  | —           | `#000000` |
+| **Ícones (icon-list)** | `42px`  | —    | —           | `#FFB400` |
+
+## 2.3 Escala tipográfica (mobile ≤ 767px)
+
+| Nível            | Tamanho | Line-height |
+| ---------------- | ------- | ----------- |
+| **H1 / Título**  | `24px`  | `26px`      |
+| Subtítulos       | reduzidos proporcionalmente (≈ 18–20px) |
+
+## 2.4 Pesos das fontes
+
+- `400` — texto corrido, subtítulos (peso mais frequente).
+- `500` — botões e rótulos de acento.
+- `700` — títulos de seção (ênfase).
+
+## 2.5 Espaçamentos
+
+- **Line-height:** definido em px absolutos (não unitless): `36px` para
+  títulos, `24px`/`22px`/`20px`/`17px` para textos conforme o tamanho.
+- **Letter-spacing:** padrão `normal`; uso pontual de `letter-spacing: 2px`
+  em rótulos/labels em caixa alta (estilo "tag" acima de títulos).
+
+---
+
+# 3. Layout
+
+## 3.1 Estrutura geral
+
+A página usa o sistema de **Containers Flexbox do Elementor** (classes
+`.e-con` e `.e-con-inner`). São ~26 containers empilhados verticalmente
+formando as seções da landing.
+
+```text
+body (fundo gradiente #111 → #000)
+└─ .e-con (section, flex column, centralizado)
+   └─ .e-con-inner (max-width do conteúdo)
+      ├─ heading
+      ├─ texto
+      ├─ icon-list / imagem
+      └─ botão CTA
+```
+
+## 3.2 Largura máxima do container
+
+- **Largura de conteúdo (boxed):** `1140px` (padrão Elementor, não
+  sobrescrito globalmente).
+- Containers de largura total (`full width`) ocupam `100%` da viewport,
+  com o conteúdo interno limitado a 1140px e centralizado.
+- Em mobile, blocos passam a `width: 100%` / `max-width: 100%`.
+
+## 3.3 Grid / Flexbox
+
+- **Flexbox** é o mecanismo principal (Elementor flex containers).
+- Direção predominante: `column`, com `align-items: center` e
+  `text-align: center` na maioria das seções.
+- Listas de benefícios usam o widget **icon-list** (ícone + texto em linha).
+
+## 3.4 Padding e margens
+
+- Padding de seção típico: `30px`; CTAs/blocos: `15px 35px`.
+- Mobile: padding de seção reduzido para `20px` em todos os lados.
+- Espaçamento entre campos de formulário: `margin-bottom: 10px`,
+  `padding` lateral `5px` (`calc(10px/2)`).
+- Margens negativas pontuais para sobreposição (ex.: `margin-top: -60px` em
+  mobile para encostar imagem no título).
+
+## 3.5 Breakpoints responsivos
+
+| Breakpoint | Regra              | Comportamento                          |
+| ---------- | ------------------ | -------------------------------------- |
+| Mobile     | `max-width: 767px` | Tipografia menor, blocos em 100%, padding 20px |
+| Desktop    | `min-width: 768px` | Layout completo, conteúdo até 1140px   |
+
+(Padrões Elementor: mobile ≤ 767px, tablet ≤ 1024px, desktop > 1024px.)
+
+---
+
+# 4. Componentes
+
+## 4.1 Navbar / Header
+
+- O tema **Hello Elementor** carrega `header-footer.css`, porém esta landing
+  de captação **não usa uma navbar tradicional** — é uma página de funil
+  "limpa", focada em conversão, sem menu de navegação visível.
+- **Altura:** não há barra fixa; o topo começa direto na Hero.
+- **Comportamento no scroll:** sem header sticky; a rolagem é suavizada
+  globalmente pela lib **Lenis** (`lenis@1.1.18`).
+- Caso queira reintroduzir uma navbar minimal, recomenda-se: altura `64–72px`,
+  fundo `#000000` (ou transparente que vira `#000` no scroll), logo à esquerda
+  e um CTA dourado à direita.
+
+## 4.2 Hero Section
+
+- **Layout:** container flex em coluna, conteúdo centralizado
+  (`text-align: center`).
+- **Alinhamento:** centralizado horizontal e verticalmente.
+- **Título (H1):** `Bricolage Grotesque`, **32px / 700**, `line-height: 36px`,
+  cor `#FFFFFF` (24px em mobile). Texto: _"O Mapa do 0 aos seus primeiros 10k
+  será revelado."_
+- **Subtítulo:** `20px / 400`, `line-height: 24px`, branco.
+- **CTA:** botão dourado _"Garanta sua vaga gratuita agora mesmo!"_.
+- **Espaçamento:** padding de seção generoso; em mobile a imagem encosta no
+  título via `margin-top: -60px`.
+
+## 4.3 Seções intermediárias
+
+A página tem blocos sequenciais de copy + prova + lista:
+
+- **"O que é o Mapa…"** — título de seção `32px/700` + parágrafo `15–16px`.
+- **"Pra quem é essa aula?"** — **icon-list** (lista de features): ícone
+  dourado `42px` + item de texto `15px/400/lh20` em branco. Cada item é uma
+  linha "ícone + texto".
+- **"Quem é Luana Mayara?"** — bio (texto) ao lado/abaixo de imagem; cartão de
+  destaque.
+- **Bloco de destaque dourado** — fundo `#FFB400`/`#FFD163` com texto em
+  `#000000` (inverte o contraste para chamar atenção no detalhe do evento:
+  data 06/11, 20h, grupo VIP de WhatsApp).
+
+### Cards / blocos de destaque
+
+- **Border-radius:** `20px` (cards), `5px` (botões), e até `50px`/`93px`/
+  `1000px` (formas pílula).
+- **Sombra:** `box-shadow` sutil com `rgba(0,0,0,0.2)`.
+- **Borda:** `2px solid #333` em alguns blocos (ex.: caixa de contagem).
+
+## 4.4 Botões
+
+```css
+.btn-cta {
+  background-color: #FFD163;          /* estado normal */
+  color: #000000;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
+  padding: 15px 35px;                  /* 15px topo/baixo, 35px lados */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-cta:hover,
+.btn-cta:focus {
+  background-color: #FFB400;           /* dourado mais saturado no hover */
+  color: #000000;
+}
+```
+
+- **Cor:** base `#FFD163`, hover/focus `#FFB400`, texto sempre `#000000`.
+- **Border-radius:** `5px` (botão principal); variações pílula existem no kit.
+- **Ícones SVG** dentro do botão herdam `fill: #000000`.
+- **Textos reais dos CTAs:** _"Garanta sua vaga gratuita agora mesmo!"_ e
+  _"Quero garantir minha vaga gratuita"_.
+
+## 4.5 Inputs e formulários
+
+Formulário do **Elementor Pro (widget Form)** para captura de lead/WhatsApp.
+
+```css
+.elementor-field-group {
+  padding-right: 5px;   /* calc(10px / 2) */
+  padding-left: 5px;
+  margin-bottom: 10px;
+}
+.elementor-field-group > label {
+  color: #7A7A7A;                       /* token de texto */
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+}
+.elementor-field {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #7A7A7A;
+}
+/* Botão submit segue o padrão dourado */
+.elementor-button[type="submit"] {
+  background-color: #FFD163;
+  color: #000000;
+}
+.elementor-button[type="submit"]:hover {
+  background-color: #FFB400;
+}
+```
+
+- **Bordas:** inputs com cantos arredondados leves; alguns blocos usam
+  `border: 2px solid #333`.
+- **Focus state:** recomenda-se realçar a borda/contorno em dourado
+  (`outline`/`border-color: #FFB400`) para acessibilidade — coerente com a
+  marca.
+
+---
+
+# 5. CSS / Tailwind equivalente
+
+## 5.1 Configuração Tailwind
+
+```js
+// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        primary:   "#FFB400",
+        secondary: "#FFD163",
+        "gold-dark": "#FFA800",
+        accent:    "#FAD554",
+        bg:        "#000000",
+        "bg-soft": "#030303",
+        "bg-grad": "#111111",
+        text:      "#FFFFFF",
+        "text-inverse": "#000000",
+        border:    "#333333",
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', "sans-serif"],
+        body: ["Roboto", "sans-serif"],
+        slab: ['"Roboto Slab"', "serif"],
+      },
+      borderRadius: { btn: "5px", card: "20px", pill: "1000px" },
+      backgroundImage: {
+        "dark-grad": "linear-gradient(180deg, #111111 0%, #000000 100%)",
+        "gold-grad": "linear-gradient(90deg, #FFD163, #FFB400)",
+        "gold-divider":
+          "linear-gradient(to right, transparent, #FFB400, #FFD163, #FFB400, transparent)",
+      },
+    },
+  },
+};
+```
+
+## 5.2 Hero (Tailwind)
+
+```html
+<section class="min-h-screen bg-dark-grad flex flex-col items-center
+                justify-center text-center px-5 py-12">
+  <h1 class="font-display font-bold text-white text-2xl md:text-[32px]
+             leading-[26px] md:leading-9 max-w-3xl">
+    O Mapa do 0 aos seus primeiros 10k será revelado.
+  </h1>
+  <p class="font-display font-normal text-white text-xl leading-6 mt-6 max-w-2xl">
+    Você está prestes a ter acesso ao mapa que vai abrir o caminho para sair do zero.
+  </p>
+  <button class="mt-8 bg-secondary hover:bg-primary text-black font-display
+                 font-medium text-base rounded-[5px] px-9 py-[15px]
+                 transition-colors">
+    Garanta sua vaga gratuita agora mesmo!
+  </button>
+</section>
+```
+
+## 5.3 Lista de features / icon-list (Tailwind)
+
+```html
+<ul class="flex flex-col gap-3 max-w-2xl mx-auto">
+  <li class="flex items-center gap-3 text-white font-display text-[15px] leading-5">
+    <svg class="w-[42px] h-[42px] fill-primary shrink-0"><!-- ícone --></svg>
+    Pra você que está cansado(a) de tentar sozinho(a) e não ter resultado.
+  </li>
+</ul>
+```
+
+## 5.4 Card de destaque (CSS puro)
+
+```css
+.card-destaque {
+  background: linear-gradient(90deg, #FFD163, #FFB400);
+  color: #000;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+.divider-gold {
+  height: 2px;
+  background: linear-gradient(
+    to right, transparent, #FFB400, #FFD163, #FFB400, transparent
+  );
+}
+```
+
+---
+
+# 6. Tokens de Design
+
+```css
+:root {
+  /* ---- Cores principais ---- */
+  --primary:        #FFB400;  /* acento dourado / marca   */
+  --secondary:      #FFD163;  /* base de botões / blocos  */
+  --gold-dark:      #FFA800;  /* variação de fundo        */
+  --accent:         #FAD554;  /* detalhe amarelo          */
+  --background:     #000000;  /* fundo principal          */
+  --background-soft:#030303;  /* fundo alternado          */
+  --background-top: #111111;  /* topo do gradiente        */
+  --text:           #FFFFFF;  /* texto sobre fundo escuro */
+  --text-inverse:   #000000;  /* texto sobre dourado      */
+  --border:         #333333;  /* bordas                   */
+  --shadow:         rgba(0, 0, 0, 0.2);
+
+  /* ---- Gradientes ---- */
+  --grad-dark:    linear-gradient(180deg, #111111 0%, #000000 100%);
+  --grad-gold:    linear-gradient(90deg, #FFD163, #FFB400);
+  --grad-divider: linear-gradient(to right, transparent, #FFB400, #FFD163, #FFB400, transparent);
+
+  /* ---- Tipografia ---- */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body:    "Roboto", sans-serif;
+  --font-slab:    "Roboto Slab", serif;
+
+  --fs-h1:       32px;  /* 24px em mobile */
+  --fs-h2:       32px;
+  --fs-subtitle: 20px;
+  --fs-body:     16px;
+  --fs-small:    15px;
+  --fs-xsmall:   14px;
+  --fs-button:   16px;
+  --fs-icon:     42px;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-bold:     700;
+
+  --lh-h1:       36px;
+  --lh-subtitle: 24px;
+  --lh-body:     22px;
+  --lh-small:    20px;
+  --ls-label:    2px;   /* letter-spacing de rótulos em caixa alta */
+
+  /* ---- Layout ---- */
+  --container-max: 1140px;
+  --section-padding: 30px;
+  --section-padding-mobile: 20px;
+  --bp-mobile: 767px;
+  --bp-desktop: 768px;
+
+  /* ---- Bordas / raios ---- */
+  --radius-btn:  5px;
+  --radius-card: 20px;
+  --radius-pill: 1000px;
+  --border-width: 2px;
+}
+```
+
+---
+
+## Resumo para recriar
+
+1. **Fundo preto com gradiente** (`#111 → #000`) em todas as seções.
+2. **Um único acento dourado** (`#FFB400` / `#FFD163`) para CTAs e destaques.
+3. **Bricolage Grotesque** para tudo que é título/botão; **Roboto** para corpo.
+4. **Layout flex centralizado**, conteúdo até **1140px**, mobile em `767px`.
+5. **Botões dourados** com texto preto, `border-radius: 5px`, `padding: 15px 35px`,
+   hover de `#FFD163` → `#FFB400`.
+6. **Smooth scroll** (Lenis) e estrutura de funil de evento (sem navbar tradicional).
